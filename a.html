@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>route test</title>
+<style>body{font:15px/1.4 sans-serif;margin:16px;word-break:break-all}a{display:block;margin:14px 0;padding:12px;background:#eef}pre{background:#f3f3f3;padding:8px;white-space:pre-wrap}</style></head>
+<body>
+<h3>route test</h3>
+<p>Security research test page (HackerOne researcher root_geek280). Deliberately invalid parameter values; guest session expected to stop at login.</p>
+<pre id="env"></pre>
+<script>
+(function () {
+  var S = ['coupang', 'eats'].join('');
+  var href = S + '://AppAction/ConsentWowMembershipFee?requestType=H1TEST_INVALID&userAgreementVersion=0&sourcePage=h1test';
+  document.getElementById('env').textContent = 'origin: ' + location.origin + '\nUA: ' + navigator.userAgent + '\nmessageHandlers: ' + typeof window['message' + 'Handlers'];
+  var a = document.createElement('a'); a.href = href; a.id = 'go'; a.textContent = 'route -> ' + href; document.body.appendChild(a);
+  if (new URLSearchParams(location.search).get('auto') === '1') setTimeout(function () { location.href = href; }, 1500);
+})();
+</script>
+</body></html>
